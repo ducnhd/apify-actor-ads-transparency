@@ -1,0 +1,83 @@
+{
+  "title": "Google Ads Transparency Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keywords": {
+      "title": "Advertiser names to search",
+      "type": "array",
+      "description": "One per line. Looks advertisers up by name and returns their id, country and Google's own declared ad count — those rows are emitted whether or not you also fetch ads.",
+      "editor": "stringList",
+      "prefill": ["nike"]
+    },
+    "advertisers": {
+      "title": "Advertiser IDs or URLs",
+      "type": "array",
+      "description": "One per line. Accepts an AR… id or a full Transparency Center URL (https://adstransparency.google.com/advertiser/AR…). Use this when you already know the advertiser; it skips the name lookup.",
+      "editor": "stringList",
+      "default": []
+    },
+    "advertisersPerKeyword": {
+      "title": "Advertisers per keyword",
+      "type": "integer",
+      "description": "How many name matches to keep per keyword. Google returns up to 20; each one kept then costs its own ads request.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "fetchAds": {
+      "title": "Fetch the ads",
+      "type": "boolean",
+      "description": "On (default): return every ad for each advertiser. Off: resolve advertiser ids only — much cheaper when all you need is which advertiser matches a brand name.",
+      "default": true
+    },
+    "maxAdsPerAdvertiser": {
+      "title": "Max ads per advertiser",
+      "type": "integer",
+      "description": "Google returns up to 40 per request, so this rounds up to whole pages. Pagination stops early when the advertiser runs out — it never wastes requests padding to your number.",
+      "default": 100,
+      "minimum": 1
+    },
+    "region": {
+      "title": "Region filter (advanced, usually leave empty)",
+      "type": "string",
+      "description": "Google's own internal region enum, NOT a country code. Leave empty to get ads from every region. A wrong value returns zero ads with no error from Google, so this Actor does not guess one for you.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "cacheMaxAgeMinutes": {
+      "title": "Accept cached results up to (minutes)",
+      "type": "integer",
+      "description": "An advertiser's ad set changes over days, not minutes, so a recent cached answer is the same answer — and serving it costs Google nothing, which is why this Actor rarely gets rate-limited. Set 0 to force a live fetch.",
+      "default": 360,
+      "minimum": 0
+    },
+    "useApifyProxy": {
+      "title": "Use Apify Proxy (recommended)",
+      "type": "boolean",
+      "description": "Recommended. Google rate-limits this endpoint per IP: ~25 requests from one address was enough to earn a 429 in testing. Rotating IPs avoids reaching that point.",
+      "default": true
+    },
+    "apifyProxyGroups": {
+      "title": "Proxy groups",
+      "type": "array",
+      "description": "Leave empty for datacenter proxies — sufficient here, the endpoint has no browser challenge. Use RESIDENTIAL only if datacenter IPs start getting 429s.",
+      "editor": "stringList",
+      "default": []
+    },
+    "apifyProxyCountry": {
+      "title": "Proxy country",
+      "type": "string",
+      "description": "Optional two-letter code. Leave empty unless you need requests to originate from a specific country.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "minRequestGapSeconds": {
+      "title": "Minimum gap between requests (seconds)",
+      "type": "string",
+      "description": "Default 1.1s. Lower it only with your own proxy pool.",
+      "editor": "textfield",
+      "default": "1.1"
+    }
+  }
+}
