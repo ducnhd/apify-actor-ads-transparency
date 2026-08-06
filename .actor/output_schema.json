@@ -5,15 +5,18 @@
   "properties": {
     "results": {
       "title": "Ads and advertisers",
-      "template": "{{links.apiDefaultDatasetUrl}}/items?clean=true"
+      "template": "{{links.apiDefaultDatasetUrl}}/items?clean=true",
+      "type": "string"
     },
     "resultsCsv": {
       "title": "Download as CSV",
-      "template": "{{links.apiDefaultDatasetUrl}}/items?clean=true&format=csv"
+      "template": "{{links.apiDefaultDatasetUrl}}/items?clean=true&format=csv",
+      "type": "string"
     },
     "cache": {
       "title": "Shared result cache",
-      "template": "{{links.apiConsoleUrl}}/storage/key-value/ads-transparency-cache"
+      "template": "{{links.apiConsoleUrl}}/storage/key-value/ads-transparency-cache",
+      "type": "string"
     }
   }
 }
