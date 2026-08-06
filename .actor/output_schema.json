@@ -1,0 +1,19 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Ads Transparency results",
+  "description": "One item per ad creative, plus one per advertiser matched from a keyword.",
+  "properties": {
+    "results": {
+      "title": "Ads and advertisers",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?clean=true"
+    },
+    "resultsCsv": {
+      "title": "Download as CSV",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?clean=true&format=csv"
+    },
+    "cache": {
+      "title": "Shared result cache",
+      "template": "{{links.apiConsoleUrl}}/storage/key-value/ads-transparency-cache"
+    }
+  }
+}

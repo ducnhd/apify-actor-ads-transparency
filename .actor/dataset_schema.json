@@ -1,0 +1,181 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Ads",
+      "transformation": {
+        "fields": [
+          "advertiserName",
+          "advertiserId",
+          "creativeId",
+          "format",
+          "firstShownAt",
+          "lastShownAt",
+          "previewUrl",
+          "declaredAdCount",
+          "adCount",
+          "fromCache",
+          "error"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "advertiserName": {
+            "label": "Advertiser"
+          },
+          "advertiserId": {
+            "label": "Advertiser ID"
+          },
+          "creativeId": {
+            "label": "Creative ID"
+          },
+          "format": {
+            "label": "Format"
+          },
+          "firstShownAt": {
+            "label": "First shown"
+          },
+          "lastShownAt": {
+            "label": "Last shown"
+          },
+          "previewUrl": {
+            "label": "Preview"
+          },
+          "declaredAdCount": {
+            "label": "Declared ads"
+          },
+          "adCount": {
+            "label": "Ads found"
+          },
+          "fromCache": {
+            "label": "Cached"
+          },
+          "error": {
+            "label": "Error"
+          }
+        }
+      }
+    }
+  },
+  "fields": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "keyword": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "advertiserId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "advertiserName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "advertiserCountry": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "declaredAdCount": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "advertiserUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "creativeId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "format": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "formatCode": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "previewUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "imageHtml": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "creativeUrl": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "firstShownAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lastShownAt": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "adCount": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "note": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "fromCache": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "input": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    }
+  }
+}
