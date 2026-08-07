@@ -65,6 +65,10 @@ async def main() -> None:
         for a in raw_advertisers:
             (advertisers if advertiser_id(a) else bad).append(advertiser_id(a) or a)
 
+        # Charged once per run: session setup and the cache lookup happen regardless of results.
+        # Pricing this event without emitting it is why the first priced run reported 0.
+        await _charge("actor-start")
+
         store = await Actor.open_key_value_store(name=DEFAULT_STORE)
         cache = ResultCache(store, max_age)
 
